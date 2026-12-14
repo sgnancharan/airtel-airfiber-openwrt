@@ -1,0 +1,10 @@
+# Never commit private router backups or firmware images
+*.cfg
+*.xml
+*.bin
+*.tar.gz
+*.backup
+*.log
+.env
+.DS_Store
+Thumbs.db

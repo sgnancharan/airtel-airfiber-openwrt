@@ -63,13 +63,13 @@ flowchart TD
 | UART | 3.3 V logic, 115200 baud, 8N1 |
 | Power rating | 12 V DC, 3 A (device label) |
 
-Hardware details are based on the device label, observed logs, and the upstream OpenWrt device-support contribution.
+Hardware details are based on the device label, observed logs, and the upstream [OpenWrt device-support contribution](https://github.com/openwrt/openwrt/pull/22809).
 
 ## Documentation
 
-- [Full build log and troubleshooting](docs/build-log.md)
-- [Validation and performance results](docs/validation.md)
-- [Photo gallery](docs/gallery.md)
+- [Full build log and troubleshooting](docs/build-log.md) — hardware, serial console, temporary boot, permanent installation and access-point configuration.
+- [Validation and performance results](docs/validation.md) — observed measurements, what they prove, and outstanding tests.
+- [Photo gallery](docs/gallery.md) — original project photographs and screenshots, sanitized for publication.
 
 ## Safety and reproducibility
 
@@ -80,7 +80,7 @@ Stock configuration files, device credentials, serial numbers, MAC addresses and
 ## Credits
 
 - [OpenWrt](https://openwrt.org/) — open-source router operating system.
-- OpenWrt upstream device-support contributors and reviewers.
+- [OpenWrt PR #22809](https://github.com/openwrt/openwrt/pull/22809) — upstream device support and installation notes; credit to the contributor `naseef` and reviewers.
 - [Tftpd64](https://github.com/PJO2/tftpd64) — Windows TFTP server.
 - [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/) — serial terminal.
 
