@@ -1,0 +1,87 @@
+# Airtel AirFiber → OpenWrt
+
+**Repurposing an Airtel AAP4221ZY into a dual-band Wi-Fi 6 wired access point using an ESP32 as a serial adapter.**
+
+A hardware recovery and networking project by [S Gnan Charan](https://github.com/sgnancharan), completed on **14 December 2026**.
+
+<p>
+  <img alt="OpenWrt 25.12.6" src="https://img.shields.io/badge/OpenWrt-25.12.6-00a3e0?style=flat-square">
+  <img alt="MediaTek MT7981B" src="https://img.shields.io/badge/SoC-MT7981B-444?style=flat-square">
+  <img alt="Wi-Fi 6" src="https://img.shields.io/badge/Wi--Fi-6-167d46?style=flat-square">
+  <img alt="Tested" src="https://img.shields.io/badge/Status-Operational-167d46?style=flat-square">
+</p>
+
+<table>
+<tr>
+<td width="50%"><img src="assets/01-router-internals-front.jpg" alt="Opened Airtel router"><br><sub>Original router internals</sub></td>
+<td width="50%"><img src="assets/02-router-internals-rear.jpg" alt="Rear of the router PCB"><br><sub>Rear of the board and antenna assembly</sub></td>
+</tr>
+</table>
+
+## Results at a glance
+
+| Test | Observed result |
+| --- | --- |
+| Firmware | OpenWrt 25.12.6, mediatek/filogic |
+| Boot from persistent storage | Passed; SquashFS root and writable UBIFS overlay |
+| Normal reboot | Passed before AP configuration |
+| Ethernet link | 1 Gbps observed during initial boot |
+| 5 GHz wireless | 802.11ax, WPA2-Personal / CCMP, channel 36 |
+| Wireless PHY rate | 721 Mbps receive and transmit |
+| Signal | −56 dBm; Windows reported 85% |
+| Internet speed | **94.86 Mbps down / 96.13 Mbps up** |
+| Speedtest latency | **3 ms idle / 3 ms download / 6 ms upload** |
+| Initial packet loss | 0% across four probes per destination |
+
+![Original Speedtest results, identifying details cropped](assets/15-speedtest.jpg)
+
+The internet plan speed was not confirmed. The wireless PHY rate is not measured application throughput, and these short tests do not establish long-term reliability or maximum capacity.
+
+## Project overview
+
+The goal was to reuse an existing indoor AirFiber router without purchasing a separate USB-to-TTL adapter. An ESP32, a Windows laptop, a temporary bench power supply and Ethernet were used for the installation. The router was then integrated into an existing TP-Link network as a wired access point. The upstream TP-Link retains routing, DHCP and DNS responsibilities.
+
+```mermaid
+flowchart TD
+    I[ISP Internet] --> T[TP-Link main router<br/>10.31.33.7]
+    T -->|LAN-to-LAN Ethernet| O[OpenWrt access point<br/>10.31.33.8]
+    O --> W[5 GHz Wi-Fi 6 clients]
+    O --> B[2.4 GHz clients]
+    T --> C[Other home network clients]
+```
+
+## Hardware
+
+| Component | Specification |
+| --- | --- |
+| Device | Airtel AirFiber AAP4221ZY indoor unit |
+| Processor | MediaTek MT7981B, dual-core Cortex-A53, 1.3 GHz |
+| Memory | 512 MiB DDR3 |
+| Storage | 512 MiB SPI NAND |
+| Wireless | MediaTek MT7976, dual-band 2×2 Wi-Fi 6 |
+| Ethernet | Airoha AN8855 switch, two gigabit LAN ports and one gigabit WAN/PoE port |
+| UART | 3.3 V logic, 115200 baud, 8N1 |
+| Power rating | 12 V DC, 3 A (device label) |
+
+Hardware details are based on the device label, observed logs, and the upstream OpenWrt device-support contribution.
+
+## Documentation
+
+- [Full build log and troubleshooting](docs/build-log.md)
+- [Validation and performance results](docs/validation.md)
+- [Photo gallery](docs/gallery.md)
+
+## Safety and reproducibility
+
+Only modify hardware you own or are authorized to service. Verify the exact device model and image checksum before flashing. Use a regulated power supply that matches the label and connector polarity; a temporary bench supply is not a recommendation for unattended use. Do not connect unknown equipment to the PoE-capable WAN port. This is a record of one successful build, not a universal recovery or bootloader unlocking guide.
+
+Stock configuration files, device credentials, serial numbers, MAC addresses and public IP details are not distributed here. No firmware binaries are bundled. Use the official OpenWrt downloads and device-specific documentation.
+
+## Credits
+
+- [OpenWrt](https://openwrt.org/) — open-source router operating system.
+- OpenWrt upstream device-support contributors and reviewers.
+- [Tftpd64](https://github.com/PJO2/tftpd64) — Windows TFTP server.
+- [PuTTY](https://www.chiark.greenend.org.uk/~sgtatham/putty/) — serial terminal.
+
+Original photographs, observations and test measurements: S Gnan Charan.
