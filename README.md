@@ -51,6 +51,12 @@ Laptop upload improved from 24.7 to 97.6 Mbps and added upload latency fell from
 
 **[Read the troubleshooting process, configuration and full benchmarks](docs/wireless-performance.md).**
 
+## Unified Wi-Fi and roaming — 15 December 2026
+
+The TP-Link Archer AX10 and Airtel OpenWrt AP now advertise a common SSID across both frequency bands with matching WPA2-AES security settings and separated channels (2.4 GHz: 1/11; 5 GHz: 149/36). Ethernet remains the backhaul and the TP-Link remains the main router. Client-driven roaming is configured; cross-AP handoff timing and interruption-free operation have not yet been measured.
+
+**[Read the complete roaming setup and verification guide](docs/wifi-roaming.md).**
+
 ## Project overview
 
 The goal was to reuse an existing indoor AirFiber router without purchasing a separate USB-to-TTL adapter. An ESP32, a Windows laptop, a temporary bench power supply and Ethernet were used for the installation. The router was then integrated into an existing TP-Link network as a wired access point. The upstream TP-Link retains routing, DHCP and DNS responsibilities.
@@ -82,6 +88,7 @@ Hardware details are based on the device label, observed logs, and the upstream 
 ## Documentation
 
 - [Full build log and troubleshooting](docs/build-log.md) — hardware, serial console, temporary boot, permanent installation and access-point configuration.
+- [Unified Wi-Fi and roaming](docs/wifi-roaming.md) — shared SSID, channel plan, redacted screenshots, configuration, rollback and handoff testing.
 - [Wireless performance recovery](docs/wireless-performance.md) — iPerf3 diagnostics, client compatibility, final settings and multi-device benchmarks.
 - [Validation and performance results](docs/validation.md) — observed measurements, what they prove, and outstanding tests.
 - [Photo gallery](docs/gallery.md) — original project photographs and screenshots, sanitized for publication.

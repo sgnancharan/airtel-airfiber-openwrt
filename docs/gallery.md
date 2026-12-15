@@ -68,3 +68,12 @@ Original photos and screenshots from this project. Images are resized or cropped
 
 ![Internet speed and latency result, with identifiers cropped.](../assets/15-speedtest.jpg)
 
+## 17. TP-Link unified wireless settings (SSID and password covered).
+
+![Redacted TP-Link wireless settings](../assets/16-tplink-roaming-redacted.png)
+
+## 18. OpenWrt channel layout (identifiers and client table excluded).
+
+![Redacted OpenWrt radio overview](../assets/17-openwrt-roaming-redacted.png)
+
+These cropped monochrome screenshot excerpts document the configuration, not the outcome of a roaming test. See [the roaming guide](wifi-roaming.md).

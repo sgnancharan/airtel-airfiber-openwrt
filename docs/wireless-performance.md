@@ -133,3 +133,7 @@ Forward is client upload; reverse is client download. Run a simultaneous local p
 The AP delivered approximately full plan speed and grade A on three tested clients without a firmware downgrade, EEPROM changes, WED enablement or SQM changes. The data support a local wireless/client interoperability bottleneck in the initial tests, but do not isolate a specific mt76 defect or power-saving feature as the root cause. Test long-term stability, 2.4 GHz performance, reboot persistence and the Samsung phone's intermittent loaded latency. Save a private LuCI configuration backup; never publish it or raw logs containing credentials, MAC addresses or public IPs.
 
 All benchmark figures are transcribed from the owner's test screenshots and terminal logs. Raw screenshots from this session are intentionally not included because they contain identifying network information.
+
+## Follow-up: unified SSID
+
+After the above benchmarks, both routers were configured to advertise a common SSID. See [Unified Wi-Fi and client-driven roaming](wifi-roaming.md) for the channel layout, configuration steps and outstanding handoff tests. The above results are pre-roaming-configuration benchmarks.
