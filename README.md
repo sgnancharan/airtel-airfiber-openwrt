@@ -37,6 +37,20 @@ A hardware recovery and networking project by [S Gnan Charan](https://github.com
 
 The internet plan speed was not confirmed. The wireless PHY rate is not measured application throughput, and these short tests do not establish long-term reliability or maximum capacity.
 
+## Wireless performance recovery — 15 December 2026
+
+A follow-up investigation resolved severe client-dependent Wi-Fi throughput and latency problems. On a 100 Mbps symmetric plan, three devices achieved grade A in the Waveform bufferbloat test:
+
+| Client | Download | Upload | Bufferbloat |
+| --- | ---: | ---: | --- |
+| Windows laptop (Intel BE201) | 96.8 Mbps | 97.6 Mbps | A |
+| Galaxy Tab A9+ | 96.8 Mbps | 94.4 Mbps | A |
+| Samsung phone | 95.3 Mbps | 96.9 Mbps | A |
+
+Laptop upload improved from 24.7 to 97.6 Mbps and added upload latency fell from 862 to 15 ms. The working profile uses 5 GHz HE40 on channel 36, 20 dBm configured transmit power, WMM enabled and U-APSD advertisement disabled, alongside Windows adapter adjustments. The exact causal change is not isolated; occasional Samsung phone latency spikes remain.
+
+**[Read the troubleshooting process, configuration and full benchmarks](docs/wireless-performance.md).**
+
 ## Project overview
 
 The goal was to reuse an existing indoor AirFiber router without purchasing a separate USB-to-TTL adapter. An ESP32, a Windows laptop, a temporary bench power supply and Ethernet were used for the installation. The router was then integrated into an existing TP-Link network as a wired access point. The upstream TP-Link retains routing, DHCP and DNS responsibilities.
@@ -68,6 +82,7 @@ Hardware details are based on the device label, observed logs, and the upstream 
 ## Documentation
 
 - [Full build log and troubleshooting](docs/build-log.md) — hardware, serial console, temporary boot, permanent installation and access-point configuration.
+- [Wireless performance recovery](docs/wireless-performance.md) — iPerf3 diagnostics, client compatibility, final settings and multi-device benchmarks.
 - [Validation and performance results](docs/validation.md) — observed measurements, what they prove, and outstanding tests.
 - [Photo gallery](docs/gallery.md) — original project photographs and screenshots, sanitized for publication.
 
